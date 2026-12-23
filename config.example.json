@@ -1,0 +1,1322 @@
+{
+  "brain": {
+    "enabled": true,
+    "follows_primary": true,
+    "system_mode": "merge",
+    "max_tokens": 384000,
+    "timeout": 90
+  },
+  "deepseek": {
+    "api_key": "",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "temperature": 1.05,
+    "max_tokens": 8192,
+    "timeout": 90,
+    "fallback_models": [],
+    "thinking": "auto",
+    "system_mode": "merge",
+    "reasoning_effort": "medium"
+  },
+  "onebot": {
+    "api_base": "http://127.0.0.1:3000",
+    "access_token": "",
+    "webhook_secret": "",
+    "self_id": 100000000,
+    "timeout": 20
+  },
+  "bot": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "owner_qq": 100010001,
+    "owner_name": "主人",
+    "dashboard_token": "",
+    "persona_file": "persona.json",
+    "data_dir": "data",
+    "history_limit": 200,
+    "allow_other_private": true,
+    "group_whitelist": [],
+    "proactive": {
+      "enabled": true,
+      "check_interval_minutes": 20,
+      "min_gap_minutes": "auto",
+      "min_idle_minutes": "auto",
+      "max_per_day": "auto",
+      "quiet_hours": [
+        "23:30",
+        "08:00"
+      ],
+      "backoff_after_unanswered": "auto",
+      "quiet_allow_if_owner_active_minutes": "auto",
+      "to": "primary",
+      "per_owner": true,
+      "note_to": "\"primary\" 只发主号（默认）；\"all\" 每位主人都单独写一句、各自带自己的记忆，不会互相抄送同一句话。"
+    },
+    "other_chat": {
+      "enabled": true,
+      "reply_chance": "auto",
+      "per_person_daily": "auto",
+      "global_daily": "auto",
+      "min_gap_minutes": "auto",
+      "followup_enabled": false,
+      "followup_after_minutes": "auto",
+      "followup_chance": "auto",
+      "followup_per_person_daily": "auto",
+      "followup_global_daily": "auto",
+      "quiet_hours": [
+        "23:30",
+        "08:00"
+      ]
+    },
+    "friend_daily": {
+      "enabled": false,
+      "daily_limit": "auto",
+      "window_start": "09:00",
+      "window_end": "22:00"
+    },
+    "friend_chat": {
+      "enabled": true
+    },
+    "pc": {
+      "enabled": true,
+      "allow_l1": true,
+      "allow_l2": false,
+      "allow_l3": false,
+      "allow_l4": false,
+      "require_owner_auth": true,
+      "desktop": {
+        "enabled": false,
+        "screenshot": true,
+        "auto_confirm": false,
+        "max_type_chars": 2000,
+        "clipboard_context": false
+      },
+      "shell": {
+        "enabled": false,
+        "timeout_seconds": 60,
+        "max_output_chars": 4000,
+        "blocked": [
+          "format",
+          "diskpart",
+          "bcdedit",
+          "cipher /w",
+          "vssadmin delete",
+          "del /s",
+          "rmdir /s",
+          "remove-item -recurse",
+          "rm -rf /"
+        ]
+      }
+    },
+    "sleep": {
+      "enabled": true,
+      "auto_energy": "auto",
+      "auto_social": "auto",
+      "auto_stress": "auto",
+      "nag_count": "auto",
+      "nag_window_minutes": "auto",
+      "duration_hours": "auto",
+      "recover_energy_per_minute": "auto",
+      "recover_social_per_minute": "auto",
+      "recover_stress_per_minute": "auto",
+      "chat_trigger": true,
+      "min_confidence": "auto"
+    },
+    "memory": {
+      "enabled": true,
+      "interval_minutes": 10,
+      "large_group_limit": "auto",
+      "important_qqs": [],
+      "important_min_messages": "auto",
+      "social_context": {
+        "enabled": true,
+        "budget_chars": 1300,
+        "max_people": "auto",
+        "max_group_lines": "auto"
+      }
+    },
+    "group_memory": {
+      "enabled": true,
+      "interval_minutes": 90,
+      "max_groups_per_tick": "auto",
+      "min_rows": "auto",
+      "daily_hour": 3
+    },
+    "social_learning": {
+      "enabled": true,
+      "interval_hours": "auto",
+      "max_per_day": "auto"
+    },
+    "token_budget": {
+      "daily_total": 0,
+      "max_prompt_chars": 655360,
+      "daily_soft_alert": 3000000
+    },
+    "token_guard": {
+      "enabled": false,
+      "window_minutes": 10,
+      "max_total_per_call": 1100000,
+      "max_tokens_per_window": 1500000,
+      "max_tokens_per_minute": 200000,
+      "max_calls_per_window": 600,
+      "max_same_purpose_per_window": 600,
+      "max_prompt_chars": 1500000,
+      "daily_hard_multiplier": 0,
+      "cooldown_minutes": 2
+    },
+    "logic": {
+      "enabled": true
+    },
+    "catch_up": {
+      "enabled": true,
+      "delay_seconds": "auto",
+      "max_age_hours": 18,
+      "max_private": 3,
+      "max_group": 1
+    },
+    "comfort": {
+      "enabled": true,
+      "sticker_chance": "auto",
+      "followup_minutes": "auto",
+      "max_followups": "auto",
+      "unlimited_tokens": true,
+      "max_bubbles": "auto",
+      "kaomoji_chance": "auto"
+    },
+    "rage": {
+      "enabled": true,
+      "duration_minutes": "auto",
+      "trigger": "开启狂暴模式",
+      "max_replies": "auto",
+      "max_messages": "auto"
+    },
+    "keep_awake": {
+      "enabled": false,
+      "include_display": false
+    },
+    "time_system": {
+      "enabled": true
+    },
+    "reply_mode": "natural",
+    "reply_max_chars": 140,
+    "group_reply_max_chars": 100,
+    "bubbles": {
+      "enabled": true,
+      "max_chunks": 4,
+      "min_chars": 18,
+      "bubble_gap_seconds": [
+        0.35,
+        0.9
+      ],
+      "group_max": 1,
+      "max": 4,
+      "max_bubble_chars": 26,
+      "note": "一条只放一句话；max_bubble_chars 是每条的目标字数，超了就在逗号处断"
+    },
+    "burst": {
+      "enabled": true,
+      "wait_seconds": 2.2,
+      "max_messages": 8
+    },
+    "capability_guard": {
+      "enabled": true
+    },
+    "signature": {
+      "enabled": false,
+      "interval_hours": "auto",
+      "chance": "auto"
+    },
+    "poke": {
+      "enabled": true,
+      "reply_chance": "auto",
+      "poke_back_chance": "auto",
+      "cooldown_seconds": "auto"
+    },
+    "bot_detection": {
+      "enabled": true,
+      "notify_owner": true,
+      "block_rich_cards": false,
+      "text_score_threshold": 6,
+      "official_names": [
+        "Q群管家",
+        "QQ群管家",
+        "群管家"
+      ],
+      "ignore_private_bots": true,
+      "known_ids": []
+    },
+    "moments": {
+      "enabled": true,
+      "daily_at": "21:30",
+      "min_gap_hours": "auto",
+      "ugc_right": 1,
+      "notify_owner": true,
+      "image_path": "",
+      "auto_chance": "auto",
+      "max_per_day": "auto",
+      "random_check_minutes": "auto",
+      "auto_photo": true,
+      "window_hours": "auto",
+      "dedupe_similarity": "auto",
+      "use_learning": true,
+      "max_rewrites": "auto"
+    },
+    "stickers": {
+      "enabled": true,
+      "dir": "data/stickers",
+      "chance": "auto",
+      "auto_collect": true,
+      "collect_chance": "auto",
+      "group_chance": "auto",
+      "prefer_whale": true,
+      "trust_local_packs": true
+    },
+    "vision": {
+      "enabled": true,
+      "max_side": 1024,
+      "ocr_max_side": 1400
+    },
+    "qzone": {
+      "enabled": true,
+      "interval_hours": "auto",
+      "max_posts": "auto",
+      "recognize_images": true,
+      "max_images_per_post": "auto",
+      "fail_backoff_minutes": "auto",
+      "uin": "100000000",
+      "read_own": true,
+      "read_friends": "auto",
+      "per_friend": "auto",
+      "pages": "auto",
+      "max_age_hours": "auto",
+      "hint_max": "auto",
+      "hint_hours": "auto",
+      "note": "读写：2026-12-09 v9 探针确认 H5 页面可拿 qzonetoken，纯文字说说已能发/删；带图仍走旧 NapCat 通道，失败会如实退回纯文字。channel=true 时跑 qzone_channel 把看见的记进记忆"
+    },
+    "voice": {
+      "enabled": true,
+      "model_dir": "data/models/vosk-cn",
+      "reply_with_voice": true,
+      "group_voice_reply": true,
+      "tts": {
+        "enabled": true,
+        "engine": "cosy",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "pitch": "+3Hz",
+        "volume": "-5%",
+        "max_chars": 60,
+        "piper_model": "data/models/piper/zh_CN-huayan-medium.onnx",
+        "piper_config": "data/models/piper/zh_CN-huayan-medium.onnx.json",
+        "piper_length_scale": "1.05",
+        "piper_sentence_silence": "0.25"
+      },
+      "presence": {
+        "enabled": true,
+        "max_chars": 60,
+        "quiet_hours": [
+          "0-8"
+        ]
+      },
+      "gsv": {
+        "base_url": "http://127.0.0.1:9880",
+        "enabled": false
+      },
+      "scene": {
+        "enabled": true,
+        "max_per_day": "auto",
+        "min_gap_minutes": 2,
+        "max_chars": 90,
+        "soft_max_chars": 46,
+        "wake_window_minutes": 30,
+        "tender_threshold": 0.55,
+        "threshold": 0.4,
+        "quiet_hours": [
+          "02:00",
+          "07:30"
+        ],
+        "night": [
+          "23:00",
+          "02:00"
+        ],
+        "allow_group": false,
+        "note": "什么时候用嘴说话（2026-11-14 起不限次数）：max_per_day=0 表示想开口就开口；判定改成读空气打分——他的情绪/需求、她打算用的策略、撒娇浓度、刚睡醒/深夜/日子、句子长短、她自己的精力一起算，过 threshold 才出声；给方案/长句/链接照样打字；quiet_hours 里不出声（他大概在睡）；群里默认不发（allow_group=false）。"
+      },
+      "clone": {
+        "enabled": true,
+        "backend": "gsv",
+        "python": "D:/tts/venv-cosy/Scripts/python.exe",
+        "ref": "data/voice/packs/派蒙_ZH/v4/派蒙_ZH/reference_audios/中文/emotions/【默认】既然差的石头只能做出次品颜料，带回去也没意义，而且我看它的光泽度确实不行，根本派不上用处嘛。.wav",
+        "server": "tools/voicesrv.py",
+        "idle_exit_seconds": 600,
+        "threads": 6,
+        "timeout_seconds": 180,
+        "min_free_vram_mb": 1500,
+        "max_gpu_util": 85,
+        "max_chars": 60,
+        "cache": true,
+        "note": "2026-11-14 换派蒙（原神·中文 v4 音色包，CC-BY-NC 仅本机私用）。绘梨衣微调权重仍在 logs/hly_w/ 与 data/voice/ref/ref_gsv.wav，改回只需把 gsv_version=v2Pro、gsv_vits=logs/hly_w/hly_e15_s180.pth、ref/ref_text 换回 ref_gsv。",
+        "emotion": "auto",
+        "speed": 0.95,
+        "ref_text": "data/voice/ref/paimon.txt",
+        "gsv_vits": "data/voice/packs/派蒙_ZH/v4/派蒙_ZH/派蒙_ZH_e10_s1770_l32.pth",
+        "gsv_python": "D:/tts/venv-gsv/Scripts/python.exe",
+        "gsv_server": "tools/voicesrv_gsv.py",
+        "gsv_t2s": "data/voice/packs/派蒙_ZH/v4/派蒙_ZH/派蒙_ZH-e10.ckpt",
+        "gsv_version": "v4",
+        "steps": 32
+      },
+      "qq_format": "high",
+      "note_format": "2026-11-13：high=24k mp3（保真，推荐）；amr=老式 AMR-NB 8k。8k 会把频谱砍到一半，声音发闷发粗，实测质心 1999→931Hz。"
+    },
+    "group_reply_all": true,
+    "group_reply_chance": "auto",
+    "group_cooldown_minutes": "auto",
+    "group_large_threshold": "auto",
+    "group_same_person_turns": "auto",
+    "group_same_person_reset_minutes": "auto",
+    "group_mention_gate": {
+      "enabled": false,
+      "free_member_limit": "auto",
+      "base_chance": "auto"
+    },
+    "group_rate": {
+      "enabled": true,
+      "max_per_hour": 120,
+      "max_per_day": 360
+    },
+    "group_mention_names": [
+      "大肥鱼",
+      "肥鱼"
+    ],
+    "group_engaged_minutes": "auto",
+    "group_engaged_reply_chance": "auto",
+    "group_humanize": {
+      "enabled": true,
+      "read_delay_seconds": "auto",
+      "chars_per_second": "auto",
+      "max_delay_seconds": 5.0,
+      "slow_reply_chance": "auto",
+      "slow_reply_seconds": [
+        6,
+        12
+      ],
+      "bubble_gap_seconds": [
+        0.8,
+        1.6
+      ],
+      "speed": "normal"
+    },
+    "group_blocklist": [],
+    "people_learning": true,
+    "people_learn_per_day": "auto",
+    "self_edit": {
+      "enabled": false,
+      "auto_apply": false,
+      "interval_hours": "auto",
+      "max_per_day": "auto",
+      "min_idle_minutes": "auto",
+      "max_edits": 2
+    },
+    "self_extension": {
+      "enabled": false,
+      "interval_hours": "auto",
+      "max_per_day": "auto",
+      "chance": "auto",
+      "quiet_hours": [
+        "00:30",
+        "08:00"
+      ]
+    },
+    "group_social": {
+      "enabled": false,
+      "max_per_day": "auto",
+      "min_gap_minutes": "auto",
+      "chance": "auto",
+      "active_minutes": "auto",
+      "quiet_hours": [
+        "23:30",
+        "08:00"
+      ]
+    },
+    "surprises": {
+      "enabled": true,
+      "max_per_day": "auto",
+      "min_gap_hours": "auto",
+      "min_idle_minutes": "auto",
+      "chance": "auto",
+      "quiet_hours": [
+        "00:30",
+        "08:00"
+      ]
+    },
+    "friend_auto_accept": true,
+    "request_notice_cooldown_minutes": 30,
+    "group_invite_auto_accept": true,
+    "group_join_auto_accept": false,
+    "voice_guard": {
+      "enabled": true,
+      "max_kaomoji": 2,
+      "max_actions": 1,
+      "max_chars": 220,
+      "log": true
+    },
+    "memory_replay": {
+      "per_day": "auto",
+      "gap_hours": "auto",
+      "forget_days": "auto"
+    },
+    "files": {
+      "read": true,
+      "max_chars": 4000
+    },
+    "books": {
+      "enabled": true,
+      "max_days": 60
+    },
+    "play": {
+      "enabled": false,
+      "per_day": "auto",
+      "keep": 400,
+      "max_turns": 1200,
+      "real": {
+        "enabled": false,
+        "games": [
+          "2048"
+        ],
+        "only": true,
+        "headless": false,
+        "max_turns": 360,
+        "keep_open_ms": 1000,
+        "fallback_local": true,
+        "window_width": 900,
+        "window_height": 1000,
+        "human": true,
+        "vision": true,
+        "reaction_min_ms": 120,
+        "reaction_max_ms": 320,
+        "settle_min_ms": 70,
+        "settle_max_ms": 160,
+        "hold_min_ms": 45,
+        "hold_max_ms": 100,
+        "think_every_min": 30,
+        "think_every_max": 55,
+        "think_min_ms": 500,
+        "think_max_ms": 1100,
+        "mistake_rate": 0.12
+      }
+    },
+    "desktop_pet": {
+      "enabled": false,
+      "base_url": "auto",
+      "pet_id": "main",
+      "surface": "desktop",
+      "timeout": 2.0,
+      "token": "auto",
+      "thoughts": true,
+      "activity": true,
+      "game": false,
+      "work_status": true,
+      "say_gap_sec": 20.0,
+      "game_anim_gap_sec": 9.0,
+      "game_status_gap_sec": 5.0,
+      "thought_anim": true
+    },
+    "body": {
+      "enabled": true,
+      "allow_mouse": false,
+      "allow_scroll": false,
+      "allow_keyboard": false,
+      "auto_mischief": false,
+      "idle_minutes": 10,
+      "mischief_every_min": 30,
+      "max_per_hour": 2,
+      "max_possess_seconds": 5.0,
+      "max_mischief_seconds": 3.0,
+      "quiet_hours": [
+        0,
+        7
+      ],
+      "keyboard_targets": [
+        "记事本",
+        "Notepad",
+        "写字板",
+        "WordPad"
+      ],
+      "typing_max_chars": 20,
+      "default_typing": "摸鱼一下~",
+      "sensitive_titles": [],
+      "autonomy_enabled": false,
+      "autonomy_every_min": 8,
+      "autonomy_max_per_hour": 3,
+      "autonomy_active_grace_min": 3,
+      "autonomy_look_gap_min": 20,
+      "autonomy_rest_energy": 0.3
+    },
+    "tmp_cleanup": {
+      "enabled": true,
+      "days": 2,
+      "max_files": 400
+    },
+    "group_admin": {
+      "enabled": true,
+      "max_ban_minutes": 4320,
+      "notice_max_chars": 300,
+      "greet": false,
+      "greet_per_group_per_day": "auto",
+      "cache_seconds": 300
+    },
+    "recall": {
+      "enabled": true,
+      "window": 45.0,
+      "max_per_hour": "auto",
+      "keep": 12,
+      "log": true
+    },
+    "people_care": {
+      "enabled": false,
+      "absent_days": "auto",
+      "per_day": "auto",
+      "gap_hours": "auto",
+      "min_seen": "auto"
+    },
+    "prompt": {
+      "merge": true,
+      "max_chars": 655360,
+      "memory_max": 200000,
+      "dedupe": true,
+      "extra_max": 250000,
+      "volatile_to_user": true,
+      "note": "提示词拆分（2026-11-12）：把【此刻】【记忆】【最近】【你刚说过的】这些每轮都变的块从 system 挪到用户那一句。system 只剩\"她是谁、怎么说、底线\"，一天不变 ⇒ 前缀缓存更稳、prompt 更小。关掉就恢复成全部塞 system。",
+      "budget": {
+        "system": "auto",
+        "volatile": "auto",
+        "extra": "auto",
+        "act": "auto",
+        "total": 655360,
+        "note": "提示词预算（2026-11-14 阶段四）：每块先领字符额度，超了截尾巴；总数超了先丢动作摘要，system 永不让位。"
+      },
+      "registry": true,
+      "registry_strict": false,
+      "blocks_note": "提示词注册表（2026-11-15 第 3 批）：这一轮临时塞的块按 deepseek_qq/prompt_registry.py 的 BLOCKS 表裁剪与记账，未登记的标题只记账不丢。",
+      "blocks": {
+        "memory": {
+          "budget": "auto"
+        },
+        "memory_hits": {
+          "budget": "auto"
+        },
+        "situation": {
+          "budget": "auto"
+        },
+        "skills": {
+          "budget": "auto"
+        },
+        "diary": {
+          "budget": "auto"
+        },
+        "bili": {
+          "budget": "auto"
+        },
+        "now": {
+          "budget": "auto"
+        },
+        "plan": {
+          "budget": "auto"
+        },
+        "social_group": {
+          "budget": "auto"
+        },
+        "social_person": {
+          "budget": "auto"
+        },
+        "social_graph": {
+          "budget": "auto"
+        },
+        "social_quiet": {
+          "budget": "auto"
+        },
+        "memory_self": {
+          "budget": "auto"
+        },
+        "memory_owner": {
+          "budget": "auto"
+        },
+        "memory_related": {
+          "budget": "auto"
+        },
+        "kb": {
+          "budget": "auto"
+        },
+        "qzone": {
+          "budget": "auto"
+        },
+        "ledger": {
+          "budget": "auto"
+        }
+      }
+    },
+    "autonomy": {
+      "enabled": true,
+      "can_message_anyone": false,
+      "can_write_files": false,
+      "can_run_system_commands": false
+    },
+    "reflection_every": "auto",
+    "reflect_idle_minutes": "auto",
+    "memory_consolidate_after": "auto",
+    "humanize": {
+      "enabled": true,
+      "typing_indicator": true,
+      "read_delay_seconds": "auto",
+      "chars_per_second": "auto",
+      "min_delay_seconds": "auto",
+      "max_delay_seconds": 3.5,
+      "slow_reply_chance": "auto",
+      "slow_reply_seconds": [
+        8,
+        15
+      ],
+      "multi_bubble": true,
+      "multi_bubble_chance": "auto",
+      "bubble_gap_seconds": [
+        0.35,
+        0.9
+      ],
+      "kaomoji_chance": "auto",
+      "long_think_chance": "auto",
+      "long_think_factor": [
+        1.8,
+        3.0
+      ],
+      "hard_cap_seconds": 15.0,
+      "speed": "normal"
+    },
+    "web": {
+      "enabled": true,
+      "max_results": 5,
+      "fetch_chars": 2500
+    },
+    "aesthetic": {
+      "enabled": true,
+      "min_score": "auto"
+    },
+    "profile": {
+      "auto_avatar": false,
+      "avatar_dir": "data/avatars",
+      "avatar_change_hours": "auto",
+      "avatar_chance": "auto"
+    },
+    "learning": {
+      "enabled": true,
+      "interval_hours": "auto",
+      "max_per_day": "auto"
+    },
+    "health_watch": {
+      "enabled": true,
+      "stale_minutes": 30,
+      "stale_fails": 3,
+      "disk_min_gb": 2.0,
+      "repeat_hours": 6.0,
+      "note": "她坏了要让你知道：余额空、key 失效、某条链路一直失败、磁盘快满、状态存不上。同类 repeat_hours 内只提一次。"
+    },
+    "cool_topics": [
+      "路明非",
+      "龙族"
+    ],
+    "humanizer": {
+      "away_mode": {
+        "enabled": true,
+        "chance_per_tick": "auto",
+        "duration_minutes": [
+          15,
+          60
+        ],
+        "reasons": [
+          "刚在后台刷B站",
+          "刚才卡了一下",
+          "阿明在占显卡，我动不了",
+          "刚在数白米饭",
+          "刚在跟他看视频",
+          "网抖了一会儿",
+          "被挤到后台去了",
+          "在整理记忆",
+          "他去倒水了",
+          "电脑那会儿卡死了"
+        ]
+      }
+    },
+    "latency": {
+      "planner_timeout": 10.0,
+      "chat_timeout": 60,
+      "retry_budget_ms": 8000,
+      "sticker_budget_ms": 3000,
+      "min_delay_seconds": 0.4,
+      "planner_wait_seconds": 8.0,
+      "skip_planner_in_group": true,
+      "adaptive_thinking": true
+    },
+    "office": {
+      "enabled": true,
+      "group_scope": "owner",
+      "daily_limit": 20
+    },
+    "mcp": {
+      "enabled": false,
+      "name": "context7",
+      "command": "",
+      "args": [],
+      "timeout": 90,
+      "max_chars": 1200
+    },
+    "mind": {
+      "enabled": true,
+      "interval_minutes": "auto",
+      "max_acts_per_day": "auto",
+      "min_gap_minutes": "auto",
+      "cooldown_after_user_minutes": "auto",
+      "timeout": "auto",
+      "deep_min_interval_minutes": "auto",
+      "deep_drive_threshold": "auto"
+    },
+    "drives": {
+      "enabled": true,
+      "rise_scale": "auto",
+      "rise_per_hour": "auto"
+    },
+    "self_dev": {
+      "enabled": false,
+      "allow_code": false,
+      "allow_persona": false,
+      "max_steps": 20,
+      "keep_backups": 40,
+      "timeout": 120,
+      "tests": [],
+      "unrestricted": false,
+      "budget_seconds": 300,
+      "auto_restart": false,
+      "restart_delay": 8,
+      "restart_cooldown_minutes": 15,
+      "quick_tests": true,
+      "quick_limit": 12,
+      "note": "高风险的自我改码/改人格能力，示例默认关闭；确认已做好备份和版本控制后再自行开启。",
+      "soft_checkpoint_seconds": 3600,
+      "no_progress_steps": 14,
+      "done_retries": 2,
+      "project": true
+    },
+    "pc_sense": {
+      "enabled": true
+    },
+    "self_build": {
+      "enabled": false,
+      "max_per_hour": "auto",
+      "max_per_day": "auto"
+    },
+    "bili_pond": {
+      "enabled": false,
+      "dir": "C:\\Users\\User\\.dsh\\bili-duty",
+      "sync_minutes": 30,
+      "export_minutes": 120,
+      "run_per_day": "auto",
+      "run_min_gap_minutes": "auto",
+      "run_timeout_seconds": 900
+    },
+    "bili_learn": {
+      "enabled": false,
+      "per_day": "auto",
+      "min_gap_minutes": "auto",
+      "share_chance": "auto",
+      "share_per_day": "auto",
+      "min_energy": "auto",
+      "curiosity_drive_min": "auto",
+      "max_material_chars": "auto",
+      "full_access": false,
+      "tools": [],
+      "audit": "data/bili_actions.jsonl",
+      "tick_minutes": "auto",
+      "max_tokens": 1400,
+      "self_update": {
+        "enabled": false,
+        "min_idea_chars": "auto",
+        "max_per_day": "auto",
+        "min_gap_minutes": "auto",
+        "only_when_idle": true
+      },
+      "avoid_topics": [
+        "三角洲",
+        "三角洲行动",
+        "游戏",
+        "2048",
+        "星露谷",
+        "绝区零",
+        "我的世界",
+        "王者荣耀",
+        "小游戏"
+      ],
+      "owner_uid": 0,
+      "dm_share_per_day": "auto",
+      "at_comment_per_day": "auto"
+    },
+    "sing": {
+      "enabled": true,
+      "minimax_api_key": "",
+      "model": "music-1.5",
+      "base_url": "https://api.minimax.chat/v1",
+      "group_id": ""
+    },
+    "game_mode": {
+      "enabled": true,
+      "auto_detect": true,
+      "auto_off_misses": 3,
+      "max_hours": 6,
+      "lower_priority": true,
+      "pause_pond": true,
+      "game_hints": [
+        "steam",
+        "wegame",
+        "genshin",
+        "三角洲",
+        "valorant",
+        "英雄联盟",
+        "starcraft",
+        "minecraft",
+        "原神",
+        "王者荣耀",
+        "永劫无间",
+        "黑神话"
+      ]
+    },
+    "bili_voice": {
+      "enabled": false,
+      "share_max_chars": 26,
+      "learn_max_chars": 90,
+      "pond_max_chars": 70,
+      "with_link": false
+    },
+    "group_history_limit": 200,
+    "bili_watch": {
+      "enabled": false,
+      "max_minutes_per_tick": 45,
+      "done_at": "auto"
+    },
+    "owners": [
+      100010001,
+      100020002
+    ],
+    "privacy": {
+      "terms": [
+        "李明",
+        "李强",
+        "MX",
+        "100010001"
+      ],
+      "allow": [],
+      "enabled": true,
+      "secret_action": "refuse",
+      "owner_action": "deflect",
+      "match_ratio": 0.35,
+      "min_grams": 2,
+      "note": "事实级出口过滤：群里 owner 档事实照样递给她（她知道但不说），出口 owner 档命中就拐话题（deflect），secret 档拒答；最后再过一层纯规则复核（手机号/邮箱/身份证/全名/带主人的长数字）。跑 tools/privacy_redteam.py 做红队自检。",
+      "owner_ratio": 0.5,
+      "owner_min_grams": 3,
+      "guard": {
+        "enabled": true,
+        "min_chars": 12,
+        "number_hits": true
+      },
+      "redteam": {
+        "enabled": true,
+        "weekly": true
+      }
+    },
+    "act_bus": {
+      "enabled": true,
+      "keep_days": 30,
+      "to_prompt": true,
+      "prompt_recent": 20,
+      "claim_check": true,
+      "note": "动作总线（2026-11-14 阶段四）：她改代码/画画/玩游戏/学B站/看空间都记一条，聊天靠它回答\"你最近干了啥\"；claims_action 用它核对\"我说我做过了\"是不是真的。"
+    },
+    "overhaul_windows": [],
+    "bili_feed": {
+      "enabled": false,
+      "on_demand_chars": 2600,
+      "note_chars": 20000,
+      "vision": {
+        "enabled": true,
+        "frames": 9,
+        "cols": 3,
+        "max_side": 1280,
+        "per_day": "auto",
+        "on_watch_finish": true
+      },
+      "audio": {
+        "enabled": true,
+        "per_day": "auto",
+        "max_minutes": 5,
+        "budget_seconds": 35,
+        "target_chars": 1200,
+        "block_chars": 700,
+        "model_dir": ""
+      }
+    },
+    "diary": {
+      "enabled": true,
+      "hour": 22,
+      "min_gap_hours": "auto",
+      "inject_days": 3,
+      "inject_chars": 500
+    },
+    "life_ledger": {
+      "enabled": true,
+      "context_items": "auto",
+      "context_days": "auto",
+      "expire_days": 60,
+      "max_late_days": "auto",
+      "max_reminders": "auto"
+    },
+    "bili_follow": {
+      "enabled": false,
+      "interval_hours": "auto",
+      "max_ups_per_tick": "auto",
+      "max_per_day": "auto"
+    },
+    "scheduler": {
+      "workers": 6,
+      "slow_seconds": 8,
+      "slow_overrides": {},
+      "slow_ratio": 0.8,
+      "note": "慢告警按任务自己的节奏算：门槛 = max(slow_seconds, 该任务间隔 × slow_ratio)。slow_overrides 只给确实特殊的任务点名，平时留空。"
+    },
+    "cost_alert": {
+      "enabled": true
+    },
+    "proactive_all_owners": false,
+    "friend_initiative": {
+      "enabled": false,
+      "per_day": "auto",
+      "min_gap_hours": "auto",
+      "per_friend_days": "auto",
+      "min_idle_hours": "auto",
+      "quiet_hours": "0-8",
+      "max_unanswered": "auto",
+      "need_score": "auto",
+      "max_chars": "auto",
+      "warmth_weight": "auto",
+      "follow_unfinished": false,
+      "share_chars": "auto"
+    },
+    "talk_material": {
+      "enabled": true,
+      "k": 3,
+      "fresh_hours": "auto",
+      "anchor_cooldown_hours": "auto",
+      "kind_cooldown_days": "auto",
+      "explore_eps": "auto",
+      "answer_minutes": "auto",
+      "sources": {
+        "bili": true,
+        "game": false,
+        "diary": true,
+        "code": true,
+        "book": false,
+        "group": true,
+        "memory": true,
+        "promise": true
+      },
+      "kind_weights": {
+        "game": 0.0
+      },
+      "kind_cooldowns": {
+        "game": 7
+      },
+      "max_per_kind": {
+        "game": 1
+      },
+      "note": "她主动开口时从「今天真接触过的事」里挑由头；0 候选就不发，不报天气"
+    },
+    "group_third_party": {
+      "enabled": false,
+      "chance": "auto",
+      "note": "由 bot.group_turn 取代，保留键位兼容"
+    },
+    "group_turn": {
+      "enabled": false,
+      "window": "auto",
+      "min_turns": "auto",
+      "gap_seconds": "auto",
+      "insert_per_hour": "auto",
+      "max_inserts_per_circle": "auto",
+      "stranger_need_known": false,
+      "step1_chance": "auto",
+      "step2_chance": "auto",
+      "ignore_cooldown_minutes": "auto",
+      "backoff_minutes": "auto",
+      "battery_floor": "auto",
+      "anchor_words": "auto"
+    },
+    "social_read": {
+      "enabled": true,
+      "note": "读空气：一句话先判出他此刻要什么（被听见/被理解/要办法/要答案/被陪/要空间），纯规则不花 token"
+    },
+    "eq_strategy": {
+      "enabled": true,
+      "advice_block_intensity": "auto",
+      "group_addressed_max_sentences": 3,
+      "group_unaddressed_max_sentences": 1,
+      "private_max_sentences": 4,
+      "stranger_question_budget": "auto",
+      "note": "按读出的需要选一种接话策略（ESConv 八类），再交给出闸验收"
+    },
+    "speech_out": {
+      "enabled": true,
+      "rewrite": true,
+      "note": "出口管线（2026-11-12）：身份/事实/格式/语气 四类规则一个入口。rewrite=true 表示'该说的话被删空或撞复读'时先请模型换一句，换不出来才不发——以前是直接丢，她就显得在装死。"
+    },
+    "eq_guard": {
+      "enabled": true,
+      "ask_budget": "auto",
+      "ask_budget_proactive": "auto",
+      "ask_budget_when_closed": "auto",
+      "ban_advice_when_listened": true,
+      "memory_ref_min_score": "auto",
+      "empty_comfort_ban": true,
+      "ban_question_opener": false,
+      "note": "出口第二道闸：每轮最多 1 个问句（他说算了/不想说后 0 个），问句不许开场，他要的是被听见就不许讲道理，没有相关记忆就不许翻旧账；删空就这句不发"
+    },
+    "knowledge": {
+      "enabled": true,
+      "b_min_score": "auto",
+      "b_top": 3,
+      "b_max_chars": 600,
+      "a_max_chars": 400,
+      "time_sensitive_uses_web": true,
+      "note": "常识三档：A 常驻底线/换算、B 本地 FTS5 常识库（命中率不够不注入）、C 本地工具（算数/单位/日期/节假日/天气/汇率）",
+      "meme_enabled": true,
+      "meme_min_score": 0.55,
+      "meme_top": 1,
+      "meme_max_chars": 600
+    },
+    "facts": {
+      "calc": true,
+      "convert": true,
+      "holiday": true,
+      "fx": true,
+      "note": "算数/单位换算/节假日/汇率四个开关是真开关（knowledge_router.lookup(gates=) 在读，关掉就不答这类）；缓存时长是代码常量，别再写在这里。"
+    },
+    "memory_context": {
+      "core_limit": "auto",
+      "facts": "auto",
+      "episodes": "auto",
+      "journals": "auto",
+      "knowledge": "auto",
+      "min_match": "auto",
+      "note": "真生效：run.py 启动时 memory_bank.configure(cfg) 读这一块（2026-11-12 接线）"
+    },
+    "skillkit": {
+      "forge": {
+        "enabled": true,
+        "max_cards": 12
+      },
+      "note": "她自己造的能力卡；上限防提示词被撑爆"
+    },
+    "report_card": {
+      "enabled": true,
+      "days": 7,
+      "max_speakers": 3,
+      "max_topics": 4,
+      "note": "/周报图 的默认口径，零 token 本地画",
+      "auto": true,
+      "auto_days": 7,
+      "auto_interval_days": 7
+    },
+    "social": {
+      "enabled": true,
+      "observe": true,
+      "budget": 800,
+      "call_owner": "爸爸",
+      "max_people": 4,
+      "note": "群里读说话人的个人记忆（2026-11-14）：只给一小段、写着'别当众念'，主人的私事不进群；person_budget 是这段的字数上限。",
+      "extract": {
+        "enabled": true,
+        "window_hours": 24,
+        "min_messages": 8,
+        "max_groups": 8,
+        "max_lines": 60,
+        "max_tokens": 600,
+        "note": "群聊提炼（2026-11-14）：每个群每天最多一次、一次一个模型往返（≤600 输出 token），把'群里聊的事'抽成事实和关系写进共享人物图；观察层是零 token 的，这一层才花钱。",
+        "max_groups_ratio": 0.6,
+        "max_groups_cap": 30
+      },
+      "person_memory": true,
+      "person_budget": 320,
+      "infer": {
+        "enabled": true,
+        "friend_min": 1.5,
+        "friend_max": 1.5,
+        "knows_min_facts": 1,
+        "limit": 400,
+        "note": "关系推断（2026-11-14）：零 token，每天一次。co_group 权重 ≥1.5（约同群露过 5 次面）就补 friend 边，她有事实的人补 knows 边，主人补 owner_of 边。只加不删，prov 可追溯。"
+      },
+      "trace": {
+        "enabled": true,
+        "days": 7,
+        "once_per_day": true,
+        "note": "群聊机器味自检：秒回率/长文率/符号率/整点率/连发率，跟同一批活人对比；零 token，报告落 data/group_trace_report.md。"
+      }
+    },
+    "act_allowance": {
+      "enabled": true,
+      "per_hour": "auto",
+      "per_day": "auto",
+      "heavy": [
+        "edit_code",
+        "restart"
+      ],
+      "heavy_per_day": "auto",
+      "note": "动作额度（不拦活，只在事件上打 over_quota 并进面板）：一小时 8 件、一天 60 件、改代码+重启一天 12 件。"
+    },
+    "owner_profiles": {
+      "100010001": {
+        "name": "阿明",
+        "call": "爸爸",
+        "relation": "主人",
+        "weight": 1.0,
+        "protect": true,
+        "pronoun": "他"
+      },
+      "100020002": {
+        "name": "小夏",
+        "call": "姐姐",
+        "relation": "第二个主人，权限和主号一样",
+        "weight": 0.6,
+        "protect": false,
+        "pronoun": "她"
+      }
+    },
+    "owner_profiles_note": "主人切面（2026-11-14）：同一个她，对不同主人称呼/额度/记忆库不同。protect=false 表示她那份记忆不做隐私打码（阿明拍板：姐姐不用数据保护），但对外出口闸照旧统一走。weight 是主动消息与动作额度的系数。",
+    "videos": {
+      "enabled": true,
+      "frames": 6,
+      "cols": 3,
+      "max_mb": 60,
+      "timeout": 60,
+      "max_side": 900,
+      "note": "群友发来的视频也会看一眼（2026-11-14）：抽 6 帧拼一张图交给视觉模型，最多一次两条、60MB 以上不看；比图片贵，所以帧数压到 6。",
+      "audio": true,
+      "audio_seconds": 90,
+      "audio_min_chars": 8,
+      "audio_junk_ratio": 0.35
+    },
+    "people": {
+      "learn_threshold": "auto",
+      "learn_per_day": "auto",
+      "note": "好友档案（2026-11-14）：learn_threshold 是基础门槛（新发言多少条才提炼一次），标了重要的降到 3 条、跨 2 个群的打六折；learn_per_day 是每天最多提炼几个（原 5，597 人里 91% 从没被学过）。",
+      "lazy": {
+        "enabled": true,
+        "cache_hours": "auto",
+        "per_day": "auto",
+        "max_logs": "auto",
+        "min_logs": "auto",
+        "max_tokens": 400,
+        "temperature": "auto",
+        "facts_limit": "auto",
+        "note": "随用随学（2026-11-14 C-2）：批量提炼是囤货，得先猜谁值得学；这是随用随买——这人私聊她/群里点她名/你问‘他是谁’才现读最近 30 条，一次约 400 token，结果存 cache_hours 小时，全站每天最多 per_day 次。超了退回规则名片（不花钱）。"
+      }
+    },
+    "safe_errors": {
+      "enabled": true,
+      "default_level": "log",
+      "note": "异常分级（2026-11-15 第 1 批）：silent=可吞但必须写理由、log=记 warning、notice=还走 health_watch 告诉她主人。静默点全部登记在 docs/except-whitelist.json，`python -X utf8 tools/except_audit.py --check` 管着。"
+    },
+    "state": {
+      "enabled": true,
+      "namespace_chars_warn": 120000,
+      "note": "第 2 批：state.json 的键按 7 个命名空间落户（core/daily/chat/mind/body/soc/sys）；不改磁盘结构，拼错的键会被 /api/state 列成 unknown。"
+    },
+    "adaptive": {
+      "enabled": true,
+      "mode": "live",
+      "note": "运行时由 deepseek_qq.adaptive 现算；所有 AUTO 键的配置值是字面量 \"auto\"，不存在旧数字快照。overrides 里是主人明确指定的固定偏好，优先级最高。",
+      "overrides": {
+        "bot.self_build.max_per_hour": 0,
+        "bot.self_build.max_per_day": 0,
+        "bot.mind.max_acts_per_day": 0,
+        "bot.voice.scene.max_per_day": 0,
+        "bot.comfort.max_followups": 1,
+        "bot.life_ledger.max_reminders": 1,
+        "bot.group_cooldown_minutes": 3.0,
+        "bot.group_turn.min_turns": 2,
+        "bot.group_turn.gap_seconds": 8,
+        "bot.group_turn.insert_per_hour": 10,
+        "bot.group_turn.max_inserts_per_circle": 3,
+        "bot.group_turn.step1_chance": 0.6,
+        "bot.group_turn.step2_chance": 0.95,
+        "bot.group_turn.ignore_cooldown_minutes": 12,
+        "bot.group_turn.backoff_minutes": 20,
+        "bot.group_turn.battery_floor": 0.2,
+        "bot.moments.max_per_day": 3
+      }
+    },
+    "reading": {
+      "max_per_day": "auto",
+      "interval_hours": "auto",
+      "min_idle_minutes": "auto",
+      "chance": "auto"
+    },
+    "book_hunt": {
+      "interval_hours": "auto",
+      "chance": "auto",
+      "max_per_day": "auto"
+    },
+    "curiosity": {
+      "min_idle_minutes": "auto",
+      "max_per_day": "auto",
+      "interval_hours": "auto"
+    },
+    "life_kernel": {
+      "enabled": true,
+      "shadow": false,
+      "context_inject": true,
+      "agency_takeover": true,
+      "reflection_structured": true,
+      "permissions": {
+        "search": true,
+        "learn": true,
+        "message": true,
+        "life": true,
+        "moment": true,
+        "self_edit": false,
+        "self_extension": false,
+        "project": false,
+        "image": true,
+        "music": true,
+        "social_chat": false,
+        "group_social": false,
+        "pc_read": true,
+        "bilibili": false,
+        "pc_action": false,
+        "game": false,
+        "mouse": false,
+        "keyboard": false
+      }
+    },
+    "cross_chat": {
+      "enabled": true,
+      "hours": 24,
+      "max_threads": 8,
+      "refresh_minutes": 10
+    },
+    "autonomy_v5": {
+      "enabled": true,
+      "context_inject": true,
+      "ambient_group": true,
+      "capability_prompt": true,
+      "degrade_minutes": 90,
+      "max_actions_per_hour": 6,
+      "max_actions_per_day": 40
+    }
+  },
+  "quiet_hours": []
+}

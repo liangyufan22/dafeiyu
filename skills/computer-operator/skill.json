@@ -1,0 +1,22 @@
+{
+  "id": "computer-operator",
+  "name": "操作电脑",
+  "desc": "处理本地电脑 GUI 操作：桌面应用、系统设置、弹窗、文件选择器、浏览器和远程桌面",
+  "version": 1,
+  "enabled": true,
+  "modes": ["chat"],
+  "when": {
+    "keywords": [
+      "操作电脑", "控制电脑", "电脑管家", "打开应用", "系统设置", "文件选择器",
+      "弹窗", "远程桌面", "帮我点", "帮我打开", "帮我在电脑上", "桌面操作"
+    ],
+    "min_hits": 1
+  },
+  "prompt": "【操作电脑】你能操作阿明这台 Windows 电脑，但必须先看再做：先读当前前台窗口/UIA 场景或有边界的页面文字，再选一个单步能力；点按优先用元素 ref，不猜坐标。打开应用、切窗口、点击、输入、快捷键、滚动、文件选择器、浏览器页面都属于你的能力范围；系统设置、服务、注册表、电源和命令属于高权限层，只在主人明确要求且权限开启时走确认门。遇到登录、扫码、短信/邮箱验证码、CAPTCHA、MFA、支付、密码框，立刻停住让主人接手，不重试、不绕过；动作后重新观察并用页面文字/窗口标题/文件存在性验收。复杂目标走 /工程 自动 或 /工具 任务，它会观察-决策-执行-验收并落盘；不要把一个长任务拆成很多句聊天假装完成。所有动作仍受 PcPolicy/PcJournal 管，不永久删除、不读凭据、不支付。",
+  "tools": ["ui.see", "ui.snapshot", "ui.click_ref", "ui.act", "app.launch", "browser.open", "browser.cdp", "file.list", "file.read", "file.organize_plan"],
+  "config": {
+    "source": "imported",
+    "imported_from": "computer-use-automation",
+    "safety": "policy_journal_untrusted"
+  }
+}

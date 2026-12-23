@@ -1,0 +1,76 @@
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ── 本地配置与密钥（只提交 *.example.*）──
+config.json
+config.json.bak*
+.env
+.env.*
+!.env.example
+persona.json.bak*
+
+# ── 运行时数据（保留 data/tmp 目录占位，方便本地测试）──
+data/*
+!data/tmp/
+data/tmp/*
+!data/tmp/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.tmp
+*.part
+logs/
+out/
+shadow/
+audit/
+snapshots/
+.eval/
+eval/results/
+eval/holdout/HIDDEN.jsonl
+.preview/
+.workbuddy/
+
+# ── 临时脚本 / 一次性补丁 / 手工备份 ──
+/_*.py
+/_*.md
+/_*.txt
+/_*.js
+*.bak
+*.bak-*
+*.bak_*
+*.orig
+*.rej
+*~
+
+# ── 二进制与第三方 ──
+tools/ffmpeg/
+models/
+napcat/
+napcat-new/
+dist/
+build/
+*.exe
+*.zip
+*.7z
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+
+# ── 编辑器 / 系统 ──
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 包初始化文件不是临时脚本，必须进版本库
+!deepseek_qq/__init__.py

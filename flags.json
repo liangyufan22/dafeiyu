@@ -1,0 +1,30 @@
+{
+  "_说明": "v2.0 S0 灰度开关。纯本地，无外部服务。当前全部 rollout_percent=0：只建尺子，不改任何运行时行为。",
+  "emergency_disable_all_experiments": false,
+  "flags": {
+    "memory_gate_v2": {
+      "enabled": true,
+      "rollout_percent": 0,
+      "shadow_only": true,
+      "_说明": "P0′ 影子准入闸：只判不拦、只记 would_write，state 七命名空间字节零变化、发送接口零调用"
+    },
+    "style_v2": {
+      "enabled": true,
+      "rollout_percent": 1,
+      "params": {
+        "min_chars": 8,
+        "max_bubble_chars": 12
+      },
+      "_说明": "说话形态 v2（分气泡 18→8 / 26→12）。2026-11-18 接线：1% 灰度起步，形态+温度双维门禁 tools/style_gate.py 守住才推 5%。params 是新参数，未命中仍走 config.json 的 18/26。"
+    },
+    "topic_policy_v2": {
+      "enabled": true,
+      "rollout_percent": 0,
+      "_说明": "不追问 / 陪伴型热 / WarmthArbiter.topic_policy，未接线前不生效"
+    }
+  },
+  "stages": ["S0 冻结基线", "S1 影子(7天,采样10%)", "S2 离线 gate", "S3 灰度1-5%", "S4 10/25/50%", "S5 100%(人工签字)", "S6 稳态清理"],
+  "bucket": "int(sha256(flag:session),16) % 100 < rollout_percent；禁用 Python 内置 hash()",
+  "rollback_trigger": "15 分钟窗内 SLA breaches >= 2 才回滚；白名单漂移 / 哈希链断裂 / 健康检查连续失败属一票否决",
+  "_不可撤销": "已发出的 QQ 消息与已写入 _ns 的记忆收不回，所有硬红线必须前置到影子/灰度阶段"
+}

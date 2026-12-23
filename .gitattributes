@@ -1,0 +1,15 @@
+# 2026-11-06 接入 git
+# 统一换行：仓库里存 LF，Windows 工作区按需转换，避免整文件 CRLF 抖动
+* text=auto
+*.bat text eol=crlf
+*.vbs text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.wav binary
+*.m4a binary
+*.xlsx binary
+*.docx binary

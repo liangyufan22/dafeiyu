@@ -1,0 +1,173 @@
+{
+ "frozen_at": "2026-12-17",
+ "items": [
+  {
+   "key": "pc_policy.py::PcPolicy._resolve_data_dir::1",
+   "reason": "Config 没有 data_dir 属性时退回 bot.data_dir；纯路径解析，不吞业务异常"
+  },
+  {
+   "key": "pc_policy.py::PcPolicy.owner_authorized::1",
+   "reason": "测试桩/旧 Config 没有 get 时按无 owner 处理；授权校验本身失败仍会返回 False"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::1",
+   "reason": "variety 记「刚说过」防重复，统计辅助失败不影响主动发言主流程"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::2",
+   "reason": "variety 记说话防重复，辅助统计失败不影响主动发言主流程"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::3",
+   "reason": "图片相对路径解析失败就保留原值，仅用于历史展示"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::4",
+   "reason": "variety 记画图防重复，辅助统计失败不影响画图主流程"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::5",
+   "reason": "画图结果写进日记失败不阻塞本次动作"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::6",
+   "reason": "variety 记唱歌防重复，辅助统计失败不影响唱歌主流程"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::7",
+   "reason": "唱歌结果写进日记失败不阻塞本次动作"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::8",
+   "reason": "variety 记项目想法防重复，辅助统计失败不影响项目主流程"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::9",
+   "reason": "variety 记功能扩展防重复，辅助统计失败不影响扩展主流程"
+  },
+  {
+   "key": "brain_mind.py::BrainMindCore.mind_tick::10",
+   "reason": "休息记录写进日记失败不阻塞本次动作"
+  },
+  {
+   "key": "life_agency.py::LifeAgency._migrate_legacy::1",
+   "reason": "旧数据迁移后尽力存盘，失败由下次保存兜底"
+  },
+  {
+   "key": "life_agency.py::LifeAgency.sync_from_self_agency::1",
+   "reason": "同步回调尽力保存，失败不阻塞同步"
+  },
+  {
+   "key": "life_identity.py::LifeIdentity._save::1",
+   "reason": "身份章节尽力存盘，失败不影响渲染与主流程"
+  },
+  {
+   "key": "life_identity.py::LifeIdentity.render::1",
+   "reason": "当前项目段组装失败跳过该段，其余身份照常渲染"
+  },
+  {
+   "key": "life_identity.py::LifeIdentity.render::2",
+   "reason": "高置信信念段组装失败跳过该段，其余身份照常渲染"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.__init__::1",
+   "reason": "挂 SelfAgency 引用失败不影响内核初始化"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.record_message::1",
+   "reason": "事件附加标记失败不影响事件记录"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.record_message::2",
+   "reason": "标记已回复失败不阻塞消息记录"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.render_context::1",
+   "reason": "跨聊天快照段失败跳过该段，其余上下文照常"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.render_reply_context::1",
+   "reason": "跨聊天快照段失败跳过该段，其余回复上下文照常"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel._reflection_context::1",
+   "reason": "反思上下文的生活流条目组装失败跳过该段"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel._reflection_context::2",
+   "reason": "反思上下文的意图板快照失败跳过该段"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel._reflection_context::3",
+   "reason": "反思上下文的工作区快照失败跳过该段"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel._reflection_context::4",
+   "reason": "反思上下文的项目简报失败跳过该段"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel._reflection_context::5",
+   "reason": "反思上下文的跨聊天快照失败跳过该段"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.after_outcome::1",
+   "reason": "结果回填到行动总线失败不阻塞后续"
+  },
+  {
+   "key": "life_kernel.py::LifeKernel.after_outcome::2",
+   "reason": "生活流 outcome 记录失败不阻塞后续"
+  },
+  {
+   "key": "life_reflect.py::LifeReflector._event::1",
+   "reason": "生活流写事件失败不阻塞反思主流程"
+  },
+  {
+   "key": "life_reflect.py::LifeReflector.daily::1",
+   "reason": "更新身份章节失败不阻塞每日反思"
+  },
+  {
+   "key": "life_reflect.py::LifeReflector.daily_if_due::1",
+   "reason": "上次反思时间解析失败按到期处理（触发一次反思）"
+  },
+  {
+   "key": "life_workspace.py::LifeWorkspace.set_body::1",
+   "reason": "驱力摘要拼接失败跳过该项，其余身体信号照常"
+  },
+  {
+   "key": "life_workspace.py::LifeWorkspace.set_body::2",
+   "reason": "社交电量解析失败跳过该项，其余身体信号照常"
+  },
+  {
+   "key": "mind.py::Mind.goals::1",
+   "reason": "目标同步到意图板失败跳过，不阻塞读取挂念"
+  },
+  {
+   "key": "mind.py::Mind.goals::2",
+   "reason": "目标清单尽力存盘失败不阻塞读取挂念"
+  },
+  {
+   "key": "mind.py::Mind._in_quiet::1",
+   "reason": "安静时段配置解析失败跳过该条"
+  },
+  {
+   "key": "mind.py::Mind._decide::1",
+   "reason": "出声话去重预检查失败按未重复继续，防止旧记录缺失阻断决策"
+  },
+  {
+   "key": "mind.py::Mind._decide::2",
+   "reason": "画图去重预检查失败按未重复继续"
+  },
+  {
+   "key": "mind.py::Mind._decide::3",
+   "reason": "唱歌去重预检查失败按未重复继续"
+  },
+  {
+   "key": "mind.py::Mind._decide::4",
+   "reason": "小工程去重预检查失败按未重复继续"
+  },
+  {
+   "key": "mind.py::Mind._decide::5",
+   "reason": "小功能去重预检查失败按未重复继续"
+  }
+ ]
+}

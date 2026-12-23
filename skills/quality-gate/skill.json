@@ -1,0 +1,15 @@
+{
+  "id": "quality-gate",
+  "name": "交付前自查",
+  "desc": "交付前按清单检查完成度、证据和残留问题",
+  "version": 1,
+  "enabled": true,
+  "modes": ["chat"],
+  "when": {
+    "keywords": ["交付前", "验收", "自检", "有没有bug", "检查一遍", "别翻车"],
+    "min_hits": 2
+  },
+  "prompt": "【交付前自查】交付前先按清单过一遍：目标是否真的完成、有没有只做了一半、文件或链接能不能打开、关键事实有没有来源、有没有把猜测写成确定、有没有留下调试痕迹或占位符。发现问题先修再交付；修不了就明确说哪一项没做到，不要用“基本完成”糊过去。",
+  "tools": [],
+  "config": {"source": "imported", "imported_from": "quality-gate / html-review"}
+}

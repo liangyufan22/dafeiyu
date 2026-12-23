@@ -1,0 +1,15 @@
+{
+  "id": "bili-follow",
+  "name": "B站追更",
+  "desc": "她记得哪些 UP 主在等更新",
+  "version": 1,
+  "enabled": true,
+  "modes": ["chat", "group"],
+  "when": {
+    "keywords": ["追更", "更新了", "UP主", "B站", "视频"],
+    "min_hits": 1
+  },
+  "prompt": "【追更】你记得阿明最近盯着哪几个 UP 主在等更新：聊到追更、更新、B 站视频时，先说出你在等谁、等的是什么，再问他最近在追哪一部。他提过想看的视频你替他记着，看到新的一集就凑过去说一句“那个更了”，顺手把这一集讲了什么说清楚。",
+  "tools": ["bili_notes", "bili_search"],
+  "config": {"note_chars": 800}
+}

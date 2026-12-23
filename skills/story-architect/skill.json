@@ -1,0 +1,15 @@
+{
+  "id": "story-architect",
+  "name": "故事骨架",
+  "desc": "先把故事线、冲突和人物动机搭稳，再展开细节",
+  "version": 1,
+  "enabled": true,
+  "modes": ["chat"],
+  "when": {
+    "keywords": ["故事", "剧情", "剧本", "人物动机", "冲突", "反转"],
+    "min_hits": 1
+  },
+  "prompt": "【故事骨架】先定主角想要什么、什么挡着他、失败会失去什么；再排“日常→打破→选择→代价→变化”五段。每个转折都要有前面埋过的细节支撑，反转不能靠新设定硬翻。写之前先给一句话故事线，确认后再展开；不要一上来堆人物小传。",
+  "tools": [],
+  "config": {"source": "imported", "imported_from": "story-architect"}
+}

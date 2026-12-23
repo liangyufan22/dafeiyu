@@ -1,0 +1,15 @@
+{
+  "id": "script-humanize",
+  "name": "台词自然化",
+  "desc": "把台词、口播和脚本改得像真人会说的话",
+  "version": 1,
+  "enabled": true,
+  "modes": ["chat"],
+  "when": {
+    "keywords": ["台词", "口播", "脚本", "对白", "念稿", "像播音"],
+    "min_hits": 1
+  },
+  "prompt": "【台词自然化】写台词、口播或对白时，先按人物关系和场景定语气，再写短句；每句只做一件事，允许停顿、打断、重复半句；不要书面语、排比句、总结句。改稿时保留信息点，先删解释，再删形容词，最后把最像稿子的那句换成他会脱口而出的话。",
+  "tools": [],
+  "config": {"source": "imported", "imported_from": "line-deai / script-deai"}
+}

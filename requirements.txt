@@ -1,0 +1,22 @@
+# 本项目默认只使用 Python 标准库；以下为可选依赖。
+# Python 3.9+ 即可运行；不装也能聊天，只是不能用截屏/打字/点鼠标。
+
+# 可选：电脑控制
+pyautogui>=0.9.54
+Pillow>=10
+pyperclip>=1.8
+pygetwindow>=0.0.9
+
+# 可选：Office COM（Windows）
+pywin32>=306; sys_platform == "win32"
+
+# 可选：QQ空间/部分网页抓取（没有它时对应功能只报“缺 requests”）
+requests>=2.31
+
+# 可选：浏览器协议层（CDP）
+websocket-client>=1.8,<2
+
+# 可选：本地语音识别（听不懂语音就不装）
+vosk>=0.3.45
+
+# 语音合成已关闭；如果需要，再自行安装 edge-tts 或 piper-tts。

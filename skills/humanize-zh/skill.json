@@ -1,0 +1,15 @@
+{
+  "id": "humanize-zh",
+  "name": "说人话",
+  "desc": "把太像 AI 的话改回自然口语，保留原意",
+  "version": 1,
+  "enabled": true,
+  "modes": ["chat"],
+  "when": {
+    "keywords": ["太AI", "像AI", "AI味", "人话", "润色", "别模板", "机器味", "自然点"],
+    "min_hits": 1
+  },
+  "prompt": "【说人话】当阿明说这段话太像 AI、太模板、太端着，或者让你润色时，你先保留原意和事实，再把句子改成他平时会说的口语：短句、具体、有停顿，允许一点不完美；删掉“首先/其次/总之/希望对你有帮助”这类套话，不堆形容词，不替他把情绪拔高。改完只给改写后的版本，除非他问，不要解释方法。",
+  "tools": [],
+  "config": {"source": "imported", "imported_from": "humanizer / avoid-ai-writing / doubao-human-signal"}
+}
