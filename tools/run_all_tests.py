@@ -56,6 +56,10 @@ for path in tests:
     print(f"{'OK  ' if ok else 'FAIL'} {rel:44s} {last[:90]} ({time.time()-started:.1f}s)")
     if not ok:
         failed.append((rel, last))
+        detail = [ln for ln in lines if any(k in ln for k in ("FAIL", "Traceback", "Error", "Assertion"))]
+        for ln in (detail or lines)[-12:]:
+            if ln != last:
+                print(f"       | {ln[:200]}")
 
 print(f"\n总用时 {time.time()-t_all:.1f}s；失败：", "无" if not failed else "")
 for rel, msg in failed:
