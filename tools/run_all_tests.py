@@ -15,6 +15,11 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Windows 控制台默认代码页可能不是 UTF-8（GitHub Actions 上是 cp1252），
+# 不重设的话打印中文测试统计会直接 UnicodeEncodeError。
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 TRACE_TMP = Path(tempfile.mkdtemp(prefix="dafeiyu-test-traces-"))
 ENV = dict(os.environ, FISH_TRACE_DIR=str(TRACE_TMP), PYTHONUTF8="1")
 TIMEOUT = int(os.environ.get("TEST_TIMEOUT", "180"))
