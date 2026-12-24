@@ -12,11 +12,11 @@
 
 # 大肥鱼 · DeepSeek × QQ
 
-> 一个住在 QQ 里的独立人格聊天机器人：**DeepSeek 当脑子，QQ 当嘴**，有长期记忆、情绪、主动开口、群聊社交、QQ 空间动态和本地控制台。
+> 一个住在 QQ 里的独立人格聊天机器人：**DeepSeek 当脑子，QQ 当嘴**。它有 34 字段人格、情绪与生活状态、分层长期记忆、人物与群档案、自主性内核与挂念、主动消息、QQ 空间动态、群聊接梗与群管理、联网搜索 / 看视频 / 识图 / 画图 / 语音、B 站追更学习、桌宠与电脑操作、MCP、本地控制台和隐私打码；默认人格开箱即用，危险能力默认关闭。
 
 本仓库是整理后的可公开版本：不含作者的真实聊天记录、QQ 号、密钥、个人记忆和运行时数据。仓库自带默认大肥鱼人格 `persona.json`，`config.example.json` / `persona.example.json` 可直接拿来改。
 
-**开箱即用的完整度**：599 个文件 · 291 个 Python 模块 · 247 个回归测试全绿 · 默认大肥鱼人格（34 个字段）· 13 张能力卡 · 一份 1.8 万字大白话说明书。
+**开箱即用的完整度**：603 个跟踪文件 · 291 个 Python 模块 · 247 个回归测试全绿 · 默认大肥鱼人格（34 个字段）· 14 张能力卡 · 一份 1.8 万字大白话说明书。
 
 ## 界面预览
 
@@ -29,19 +29,68 @@
 
 > 上图为本地离线 mock 模式启动后的真实界面截图（不连接 QQ / DeepSeek 也能打开控制台）。
 
-## 功能概览
+## 功能全览
 
-- **独立人格**：有自己的脾气、审美、底线和情绪，会顶嘴、会敷衍、会记住你随口说过的事。默认人格「大肥鱼」直接可用，也可在控制台或 `persona.json` 里改。
-- **长期记忆**：档案 / 事实 / 经历 / 日记 / 置顶记忆分层存储，聊完自动归档；支持多主人、多好友、多群各自独立记忆空间。
-- **主动意识**：不是定时群发。结合空闲时间、关系深度、情绪与「挂念」意图板，决定要不要主动发消息。
-- **生活感与后台意识**：有作息、精力、心情、驱力（好奇/表达/休息等）和反思；可以自己查资料、看视频、写日记。
-- **群聊与好友社交**：群聊里有台阶式发言判断、防刷屏、话题去重、群规与权限边界；可关闭所有对外主动开口；支持防 @ 错人。
-- **QQ 空间动态**：每天定时写动态，支持每日条数限制与质量闸门。
-- **本地控制台**：单页 Web 面板（无构建依赖），可看对话、改人格、翻记忆、试聊、静音、发动态、看状态。
-- **能力卡（Skill）**：`skills/` 里 13 张声明式技能卡，关键词触发、自动装配提示词、支持自检和开关。
-- **可选扩展**：B 站学习 / 语音 / 桌宠 / 电脑文件与桌面操作（默认只开 L1 只读）/ 可配置自我扩展（默认关闭）。
-- **安全默认**：高权限、自我改码、对外主动社交全部默认关闭；密钥只放 `.env`；隐私词出口拦截。
-- **开源范围**：聚焦机器人本体，未包含作者个人的内容生产/视频发布脚本、真实记忆与运行时数据。
+### 人格与表达
+
+- **34 字段人格卡**：姓名/身份/年龄/性格/口头禅/禁语/说话节奏/示例句/价值观/底线/背景故事/与主人的关系/称呼/默认心情/喜好/家人朋友/预设记忆碎片等；默认「大肥鱼」人格 `persona.json` 开箱即用，控制台可视化修改，`persona.example.json` 可一键重置。
+- **像人一样说话**：分段气泡、打字延迟 / 已读延迟、颜文字与表情包、戳一戳回应、QQ 签名；可选去 AI 味、高情商聊天、说人话、台词自然化、交付前自查。
+- **状态与情绪**：心情、态度、精力、压力、社交电量、关系深度、作息与睡眠；支持生气、安慰、游戏模式等状态。
+- **人格稳定**：身份章节、关系与偏好、说话风格护栏，避免聊久了人格漂移。
+
+### 记忆系统
+
+- **分层长期记忆**：事实 `facts`、经历 `episodes`、知识 `knowledge`、日记 `journal`、置顶 `core`、人物档案 `profile`、群摘要与公共记忆；自动整理、准入、召回、巩固、记忆回放与遗忘。
+- **记忆隔离**：主人 / 其他主人 / 好友 / 群友 / 群 / 公共记忆各自独立；支持多主人、多好友、多群各自空间。
+- **人物档案与社交图谱**：自动从聊天提炼群友/好友画像、关系、偏好和近期状态，记住谁是谁。
+- **手动管理**：`/memory`、`/remember`、`/forget`、`/profile`、`/journal`、`/记忆删` 等命令，以及控制台翻记忆、改档案、看日记。
+
+### 自主性与生活感
+
+- **自主性内核 v5+**：事件流、全局工作区、意图板（挂念 / 想做的事：去重合并、状态流转、冷却、按人隔离）、结构化反思（信念 / 教训 / 未决问题）、稳定身份章节。
+- **生活系统**：作息与睡眠、精力 / 压力 / 社交电量自动恢复、驱力（好奇 / 表达 / 休息等）、生活账本、阅读与找书、好奇心、每日回顾 / 周报。
+- **主动消息**：结合空闲时间、关系深度、情绪和挂念决定是否开口；支持每日上限、最小间隔、安静时段、未回复退避、补回错过消息；默认只对主人主动，对外主动默认关闭。
+- **主动内容**：主动关心、惊喜、分享、主动发 QQ 空间动态、主动找你聊天（均可配置 / 关闭）。
+
+### 聊天、群聊与内容
+
+- **私聊与群聊**：NapCat / OneBot 11 接入；群里 @ 或叫名字触发，支持群白名单、回复概率、冷却、每小时 / 每日限额、防刷屏、台阶式发言、话题去重、群聊接梗。
+- **群管理与边界**：踢人、禁言、解禁、群公告、撤回；好友请求 / 群邀请自动处理、Bot 识别与拦截、防 @ 错人、群黑名单、主人权限校验。
+- **常用命令**：`/help` `/status` `/whoami` `/memory` `/remember` `/forget` `/profile` `/journal` `/mute` `/unmute` `/proactive` `/moment` `/qzone` `/concerns` `/技能` `/权限` `/体检` `/查` `/画画` `/语音`，以及群管理 `/踢人` `/禁言` `/解禁` `/群公告` `/撤回`。
+- **实用工具**：联网搜索、查资料、天气与带伞提醒、计算 / 单位换算 / 节假日 / 汇率、本地知识库、梗百科、读文件、Office 文档（Word / Excel / PPT / PDF）、看视频（抽帧 + 音频理解）、识图 / OCR、画图、表情包。
+- **QQ 空间**：定时写动态（默认 21:30）、每日最多 3 条、自动配图 / 看图、质量闸门、相似去重与改写、浏览好友 / 自己的空间动态（按配置开启）、通知主人。
+- **语音**：TTS 语音回复、群语音、ASR 听语音、声音克隆 / 唱歌（可选依赖，默认关闭）。
+- **B 站**：追更、学习、笔记、鱼塘、视频理解与语音分享（可选，默认关闭）。
+
+### 能力卡（14 张，`skills/`）
+
+- **内置 14 张**：B站追更、写日记、高情商聊天、说人话、梗百科、约定与纪念日、天气带伞提醒、镜头设计、内容规划、提示词打磨、交付前自查、台词自然化、故事骨架、操作电脑。
+- **声明式机制**：每张卡一个 `skill.json`，支持关键词触发、场景限定（私聊 / 群聊等）、提示词装配、工具声明、版本、开关与自检；加技能不用改主代码，也可在控制台开关。
+
+### 本地控制台
+
+- **单页 Web 面板**：无构建依赖，口令登录，只监听 `127.0.0.1`；可看状态 / 概览、最近对话、人格编辑、记忆 / 档案 / 日记、社交与群聊、能力卡、试聊、发动态 / 看动态、静音 / 取消、体检 / 错误 / 日志、调度任务、电脑任务时间线、B 站笔记、画画和表情包等产出物。
+- **离线预览**：`python run.py --mock-llm --no-scheduler` 不接 QQ / API 也能打开控制台。
+
+### 可选扩展与自动化
+
+- **电脑操作**：`bot.pc` 分 L1–L4 权限，覆盖文件、桌面、Shell、浏览器 CDP；开源默认只开 L1 只读。
+- **自我改造**：`self_dev` / `self_edit` / `self_build` / `self_extension` 默认全关；开启后支持备份、改码、测试与重启（高风险）。
+- **桌宠 / 身体**：桌面宠物、想法 / 活动展示、键鼠互动；默认关闭，只保留只读 / 陪伴能力。
+- **MCP**：外部工具接入（默认关闭，本机路径已清空）。
+- **后台自动化**：主动消息、空间动态、记忆整理、反思、日记、健康监控、磁盘保护、临时文件清理、Token 预算与守护、自适应配置、故障安全兜底、调度任务。
+
+### 安全与隐私
+
+- **最小权限默认**：危险能力、自我改造、对外主动社交默认关闭；`proactive.to` 默认 `primary`。
+- **隐私保护**：对外发言自动拦截 / 打码真实姓名、手机号、住址等；出口过滤、语音护栏、隐私红队 / 守卫工具。
+- **本地数据**：聊天记录、记忆、日志、状态全部在本地 `data/`；`.env` 与 `config.json` 不入库；公开仓库不带真实账号、聊天记录、记忆与密钥。
+
+### 工程化与部署
+
+- **技术栈**：Python 3.9+，核心仅标准库；DeepSeek 或任意 OpenAI 兼容上游，支持备用模型、思考模式与推理强度。
+- **质量保障**：291 个 Python 模块、14 张能力卡、247 个回归测试、GitHub Actions CI 全绿；带 `--check` 体检、`--send` / `--moment` 测试入口。
+- **开箱即用**：默认人格 `persona.json`、配置模板 `config.example.json`、密钥模板 `.env.example`、大白话说明书、MIT License、Windows / Linux / macOS 可跑。
 
 ## 为什么值得看
 
@@ -68,7 +117,7 @@
 │   ├── panels/  handlers/     # 控制台 API 与消息处理器
 │   └── ...
 ├── web/index.html             # 本地控制台前端（单文件，无构建依赖）
-├── skills/                    # 内置能力卡（13 张）
+├── skills/                    # 内置能力卡（14 张）
 ├── tests/                     # 247 个回归测试
 ├── tools/                     # 可选运维 / 审计 / 测试脚本
 ├── docs/                      # 架构、配置、安全说明、开源版说明书、截图横幅
@@ -184,7 +233,7 @@ python tools/run_all_tests.py
 
 ## English TL;DR
 
-**Dafeiyu (大肥鱼)** is a self-hosted, persona-driven QQ chatbot powered by DeepSeek (or any OpenAI-compatible LLM) and OneBot 11 / NapCat. It ships with a rich original persona, layered long-term memory, an autonomous "life kernel" (intent board, reflection, identity), proactive messages, QZone moments, group chat etiquette, a local single-page web console, 13 declarative skill cards, strict privacy guards, and **247 passing regression tests** on GitHub Actions.
+**Dafeiyu (大肥鱼)** is a self-hosted, persona-driven QQ chatbot powered by DeepSeek (or any OpenAI-compatible LLM) and OneBot 11 / NapCat. It ships with a rich 34-field persona, layered long-term memory, per-owner / per-person / per-group memory isolation, an autonomous "life kernel" (events, workspace, intent board, reflection, identity), proactive messages, QZone moments (≤3/day), group chat etiquette and moderation, web search / weather / calculator / video / vision / OCR / Office / drawing / stickers / voice, Bilibili learning, desktop pet / computer control / MCP / self-evolution (optional, off by default), a local single-page web console, privacy guards, 14 declarative skill cards, and **247 passing regression tests** on GitHub Actions.
 
 Quick start: copy `.env.example` → `.env`, `config.example.json` → `config.json`, fill in your keys, run `python run.py` (or `python run.py --mock-llm --no-scheduler` to preview the local console offline). Full beginner-friendly guide: [`docs/开源版说明书.md`](docs/开源版说明书.md).
 
