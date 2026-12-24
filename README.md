@@ -1,20 +1,57 @@
+<p align="center">
+  <img src="docs/assets/banner.jpg" alt="大肥鱼 · DeepSeek × QQ" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/liangyufan22/dafeiyu/actions/workflows/tests.yml"><img src="https://github.com/liangyufan22/dafeiyu/actions/workflows/tests.yml/badge.svg?branch=main" alt="tests"></a>
+  <img src="https://img.shields.io/badge/python-3.9%2B-blue.svg" alt="python 3.9+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/tests-247%20passed-brightgreen.svg" alt="247 tests">
+  <img src="https://img.shields.io/badge/PRs-welcome-ff69b4.svg" alt="PRs welcome">
+</p>
+
 # 大肥鱼 · DeepSeek × QQ
 
-一个住在 QQ 里的独立人格聊天机器人：**DeepSeek 当脑子，QQ 当嘴**，有长期记忆、情绪、主动开口、群聊社交、QQ 空间动态和本地控制台。
+> 一个住在 QQ 里的独立人格聊天机器人：**DeepSeek 当脑子，QQ 当嘴**，有长期记忆、情绪、主动开口、群聊社交、QQ 空间动态和本地控制台。
 
-> 本仓库是整理后的可公开版本：不含作者的真实聊天记录、QQ 号、密钥、个人记忆和运行时数据。仓库自带默认大肥鱼人格 `persona.json`，`config.example.json` / `persona.example.json` 可直接拿来改。
+本仓库是整理后的可公开版本：不含作者的真实聊天记录、QQ 号、密钥、个人记忆和运行时数据。仓库自带默认大肥鱼人格 `persona.json`，`config.example.json` / `persona.example.json` 可直接拿来改。
+
+**开箱即用的完整度**：599 个文件 · 291 个 Python 模块 · 247 个回归测试全绿 · 默认大肥鱼人格（34 个字段）· 13 张能力卡 · 一份 1.8 万字大白话说明书。
+
+## 界面预览
+
+<table>
+<tr>
+<td width="50%"><b>控制台 · 概览</b><br><img src="docs/assets/console-overview.png" alt="控制台概览"></td>
+<td width="50%"><b>控制台 · 人格</b><br><img src="docs/assets/console-persona.png" alt="控制台人格"></td>
+</tr>
+</table>
+
+> 上图为本地离线 mock 模式启动后的真实界面截图（不连接 QQ / DeepSeek 也能打开控制台）。
 
 ## 功能概览
 
-- **独立人格**：有自己的脾气、审美、底线和情绪，会顶嘴、会敷衍、会记住你随口说过的事。
+- **独立人格**：有自己的脾气、审美、底线和情绪，会顶嘴、会敷衍、会记住你随口说过的事。默认人格「大肥鱼」直接可用，也可在控制台或 `persona.json` 里改。
 - **长期记忆**：档案 / 事实 / 经历 / 日记 / 置顶记忆分层存储，聊完自动归档；支持多主人、多好友、多群各自独立记忆空间。
 - **主动意识**：不是定时群发。结合空闲时间、关系深度、情绪与「挂念」意图板，决定要不要主动发消息。
 - **生活感与后台意识**：有作息、精力、心情、驱力（好奇/表达/休息等）和反思；可以自己查资料、看视频、写日记。
-- **群聊与好友社交**：群聊里有台阶式发言判断、防刷屏、话题去重、群规与权限边界；可关闭所有对外主动开口。
+- **群聊与好友社交**：群聊里有台阶式发言判断、防刷屏、话题去重、群规与权限边界；可关闭所有对外主动开口；支持防 @ 错人。
 - **QQ 空间动态**：每天定时写动态，支持每日条数限制与质量闸门。
-- **本地控制台**：单页 Web 面板，可看对话、改人格、翻记忆、试聊、静音、发动态、看状态。
-- **可选扩展**：B 站学习/语音、桌面宠物、电脑文件与桌面操作（默认最小权限）、可配置的自我扩展。
+- **本地控制台**：单页 Web 面板（无构建依赖），可看对话、改人格、翻记忆、试聊、静音、发动态、看状态。
+- **能力卡（Skill）**：`skills/` 里 13 张声明式技能卡，关键词触发、自动装配提示词、支持自检和开关。
+- **可选扩展**：B 站学习 / 语音 / 桌宠 / 电脑文件与桌面操作（默认只开 L1 只读）/ 可配置自我扩展（默认关闭）。
+- **安全默认**：高权限、自我改码、对外主动社交全部默认关闭；密钥只放 `.env`；隐私词出口拦截。
 - **开源范围**：聚焦机器人本体，未包含作者个人的内容生产/视频发布脚本、真实记忆与运行时数据。
+
+## 为什么值得看
+
+| 常见 QQ 机器人 | 大肥鱼 |
+|---|---|
+| 一条提示词 + 调接口 | 完整的分层记忆、自主性内核、反思、目标与生活状态 |
+| 固定人设话术 | 34 字段人格卡 + 说话节奏 + 情绪/态度漂移 + 边界与隐私过滤 |
+| 只会被动回复 | 有主动消息、QQ 空间、群聊社交、挂念意图板 |
+| 黑盒配置 | 本地单页控制台，能看对话、改人格、翻记忆、体检、看状态 |
+| 缺少工程化 | 247 个回归测试 + GitHub Actions CI 全绿 + 安全审计/隐私红队工具 |
 
 ## 目录结构
 
@@ -22,7 +59,7 @@
 .
 ├── run.py                     # 启动入口（机器人 + 控制台）
 ├── start.bat / start.ps1      # Windows 快捷启动
-├── deepseek_qq/               # 核心代码包
+├── deepseek_qq/               # 核心代码包（291 个 Python 模块）
 │   ├── brain*.py              # 主循环 / 回复 / 命令 / 后台任务
 │   ├── mind*.py               # 念头、主动消息、反思、动态
 │   ├── memory*.py             # 分层记忆与检索
@@ -30,11 +67,11 @@
 │   ├── self_*.py              # 自我模型与自我改造（可选，默认关闭更安全）
 │   ├── panels/  handlers/     # 控制台 API 与消息处理器
 │   └── ...
-├── web/index.html             # 本地控制台前端（无构建依赖）
-├── skills/                    # 内置技能声明
-├── tests/                     # 回归测试
+├── web/index.html             # 本地控制台前端（单文件，无构建依赖）
+├── skills/                    # 内置能力卡（13 张）
+├── tests/                     # 247 个回归测试
 ├── tools/                     # 可选运维 / 审计 / 测试脚本
-├── docs/                      # 架构、配置、安全说明、开源版说明书
+├── docs/                      # 架构、配置、安全说明、开源版说明书、截图横幅
 ├── config.example.json        # 配置模板（复制为 config.json）
 ├── persona.json               # 默认大肥鱼人格（开箱即用）
 ├── persona.example.json       # 人格模板备份（重置/对比用）
@@ -98,9 +135,15 @@ python run.py --check      # 配置 / DeepSeek / OneBot 体检
 
 启动后打开 `http://127.0.0.1:8765/`，输入 `QQBOT_DASHBOARD_TOKEN` 即可进入控制台。
 
+没有 API Key / 不想连 QQ 也可以先看界面（离线 mock）：
+
+```bash
+python run.py --mock-llm --no-scheduler
+```
+
 ### 可选依赖
 
-核心运行时只需要 Python 标准库；需要截屏/语音/浏览器自动化等能力时再安装：
+核心运行时只需要 Python 标准库；需要截屏 / Office 文档 / 语音 / 浏览器自动化等能力时再安装：
 
 ```bash
 pip install -r requirements.txt
@@ -120,14 +163,30 @@ pip install -r requirements.txt
 python tools/run_all_tests.py
 ```
 
-测试使用临时目录，不需要连接真实的 QQ / DeepSeek。部分可选能力（语音、浏览器等）缺少依赖时会跳过。
+目前 247 个测试全部通过；GitHub Actions 在 Windows runner 上自动安装 `requirements.txt`、编译检查并跑全量回归。测试使用临时目录，不需要连接真实 QQ / DeepSeek。
 
 ## 文档
 
+- [docs/开源版说明书.md](docs/开源版说明书.md)：从零开始的大白话使用说明书（安装 / 配置 / 使用 / 改人格 / 记忆 / 排错）
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：运行流程、模块地图、记忆与自主性内核
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md)：配置项与环境变量说明
 - [docs/SECURITY.md](docs/SECURITY.md)：权限边界、隐私策略与安全部署建议
-- [docs/开源版说明书.md](docs/开源版说明书.md)：从零开始的大白话使用说明书（安装 / 配置 / 使用 / 改人格 / 记忆 / 排错）
+
+## 参与贡献
+
+欢迎 Issue / PR：新人格、新能力卡、记忆策略、群聊规则、文档翻译都可以。
+提交前请先跑：
+
+```bash
+python -m compileall -q deepseek_qq tests tools
+python tools/run_all_tests.py
+```
+
+## English TL;DR
+
+**Dafeiyu (大肥鱼)** is a self-hosted, persona-driven QQ chatbot powered by DeepSeek (or any OpenAI-compatible LLM) and OneBot 11 / NapCat. It ships with a rich original persona, layered long-term memory, an autonomous "life kernel" (intent board, reflection, identity), proactive messages, QZone moments, group chat etiquette, a local single-page web console, 13 declarative skill cards, strict privacy guards, and **247 passing regression tests** on GitHub Actions.
+
+Quick start: copy `.env.example` → `.env`, `config.example.json` → `config.json`, fill in your keys, run `python run.py` (or `python run.py --mock-llm --no-scheduler` to preview the local console offline). Full beginner-friendly guide: [`docs/开源版说明书.md`](docs/开源版说明书.md).
 
 ## 致谢与声明
 
