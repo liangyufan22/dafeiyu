@@ -18,6 +18,8 @@
 
 **开箱即用的完整度**：603 个跟踪文件 · 291 个 Python 模块 · 247 个回归测试全绿 · 默认大肥鱼人格（34 个字段）· 14 张能力卡 · 一份 1.8 万字大白话说明书。
 
+**每项功能的单独介绍**：[docs/features/](docs/features/README.md)（31 篇功能说明 + 14 张能力卡单独文档，逐项讲清用法、配置、相关文件与注意事项）。
+
 ## 界面预览
 
 <table>
@@ -217,6 +219,7 @@ python tools/run_all_tests.py
 ## 文档
 
 - [docs/开源版说明书.md](docs/开源版说明书.md)：从零开始的大白话使用说明书（安装 / 配置 / 使用 / 改人格 / 记忆 / 排错）
+- [docs/features/](docs/features/README.md)：每项功能一篇单独介绍（31 篇功能说明 + 14 张能力卡单独文档）
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：运行流程、模块地图、记忆与自主性内核
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md)：配置项与环境变量说明
 - [docs/SECURITY.md](docs/SECURITY.md)：权限边界、隐私策略与安全部署建议
