@@ -55,6 +55,18 @@ MAX_BLOCKS = 60
 
 _lock = threading.Lock()
 _turn = threading.local()
+_last_seq = 0
+
+
+def _next_seq() -> int:
+    """严格递增的回合序号：Windows 的 time_ns 精度可能只有十几毫秒，同一秒连开几轮会撞号。"""
+    global _last_seq
+    with _lock:
+        seq = time.time_ns()
+        if seq <= _last_seq:
+            seq = _last_seq + 1
+        _last_seq = seq
+        return seq
 
 
 # ---------------------------------------------------------------- 一层：Trace 对象
@@ -69,7 +81,7 @@ class Trace:
         self._t0 = now
         self.data: dict[str, Any] = {
             "tid": self.tid,
-            "seq": time.time_ns(),
+            "seq": _next_seq(),
             "at": self.at,
             "kind": kind,
             "user": "",
