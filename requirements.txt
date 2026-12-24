@@ -19,4 +19,14 @@ websocket-client>=1.8,<2
 # 可选：本地语音识别（听不懂语音就不装）
 vosk>=0.3.45
 
+# 可选：Office 文档生成/读取（docx / xlsx / pptx / pdf）与回收站清理
+openpyxl>=3.1
+python-docx>=1.1
+python-pptx>=0.6.23
+pypdf>=4
+send2trash>=1.8
+
+# 可选：知识库/梗百科中文分词（没装会退化成二元组）
+jieba>=0.42
+
 # 语音合成已关闭；如果需要，再自行安装 edge-tts 或 piper-tts。
